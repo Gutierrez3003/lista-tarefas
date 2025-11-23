@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Tarefas Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Minhas Tarefas</h1>
+            <div id="contador-principal" aria-live="polite">
+                <p class="contador-linha"><strong>0</strong> tarefas no total</p>
+            </div>
+
+            <div class="progresso-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progresso-texto">
+                    <span id="porcentagem">0%</span> concluído
+                </div>
+                <div class="progresso-barra">
+                    <div id="barraPreenchida" class="barra-preenchida"></div>
+                </div>
+            </div>
+
+            <div id="contador-categorias">
+                <div class="cat urgentes"><span class="cat-badge">●</span> <strong>0</strong> Urgentes</div>
+                <div class="cat importantes"><span class="cat-badge">●</span> <strong>0</strong> Importantes</div>
+                <div class="cat necessarias"><span class="cat-badge">●</span> <strong>0</strong> Necessárias</div>
+                <div class="cat pode-esperar"><span class="cat-badge">●</span> <strong>0</strong> Pode esperar</div>
+            </div>
+        </header>
+
+        <form id="addForm" class="add-form">
+            <input type="text" id="novaTarefa" placeholder="Nova tarefa..." required autocomplete="off">
+            <select id="categoriaSelect" class="categoria-select">
+                <option value="urgente">Urgente</option>
+                <option value="importante" selected>Importante</option>
+                <option value="necessaria">Necessária</option>
+                <option value="pode-esperar">Pode esperar</option>
+            </select>
+            <button type="submit" class="btn-add">Adicionar</button>
+        </form>
+
+        <div class="filtros" role="tablist">
+            <button class="filtro ativo" data-filtro="todas">Todas</button>
+            <button class="filtro" data-filtro="pendentes">Pendentes</button>
+            <button class="filtro" data-filtro="concluidas">Concluídas</button>
+            <button class="filtro" data-filtro="urgente">Urgentes</button>
+            <button class="filtro" data-filtro="importante">Importantes</button>
+            <button class="filtro" data-filtro="necessaria">Necessárias</button>
+            <button class="filtro" data-filtro="pode-esperar">Pode esperar</button>
+        </div>
+
+        <div class="acoes-extras">
+            <button id="btnLimparConcluidas" class="btn-limpar" disabled>Limpar concluídas</button>
+        </div>
+
+        <ul id="listaTarefas" class="lista-tarefas" aria-live="polite"></ul>
+
+        <div id="mensagemVazia" class="mensagem-vazia">
+            <p>Nenhuma tarefa! Adicione a primeira!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
